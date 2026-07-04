@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" fill="none" color="#7A0D14" aria-label="Magudam Builders street and landscaping line-art">
+<defs>
+  <style>
+    .line{fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;}
+    .fine{fill:none;stroke:currentColor;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;}
+    .soft{opacity:.42}.mid{opacity:.55}.strong{opacity:.72}
+  </style>
+</defs>
+<g class="soft">
+  <path class="line" d="M0 86 C18 36 63 36 78 76 C95 48 135 66 128 100 C154 102 172 124 161 160"/>
+  <path class="fine" d="M80 96 V170 M51 129 V170 M114 133 V170"/>
+  <path class="fine" d="M0 155 C112 130 248 105 520 76"/>
+  <path class="fine" d="M0 179 C169 141 328 106 520 93"/>
+  <path class="fine" d="M160 164 C247 145 343 132 456 124"/>
+</g>
+</svg>

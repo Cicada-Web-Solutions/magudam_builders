@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1280" fill="none" color="#7A0D14" aria-label="Magudam Builders architectural line-art scene">
+<defs>
+  <style>
+    .line{fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;}
+    .fine{fill:none;stroke:currentColor;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;}
+    .soft{opacity:.42}.mid{opacity:.55}.strong{opacity:.72}
+  </style>
+</defs>
+<g class="soft">
+  <!-- upper left high-rise, drawn in the same thin architectural line style as the visiting card -->
+  <path class="line" d="M0 257 L67 197 L107 228 L107 392"/>
+  <path class="line" d="M67 197 L67 366 L107 392"/>
+  <path class="line" d="M107 392 L177 446 L177 815"/>
+  <path class="line" d="M107 392 L107 788"/>
+  <path class="fine" d="M34 268 L50 258 L50 282 L34 291 Z"/>
+  <path class="fine" d="M34 331 L50 322 L50 346 L34 355 Z"/>
+  <path class="fine" d="M34 396 L54 385"/>
+  <path class="fine" d="M34 453 L62 438"/>
+  <path class="fine" d="M34 486 L70 466"/>
+  <path class="fine" d="M34 536 L66 518"/>
+  <path class="fine" d="M34 591 L72 570"/>
+  <path class="fine" d="M34 647 L76 624"/>
+  <path class="fine" d="M34 704 L77 679"/>
+  <path class="fine" d="M34 759 L79 734"/>
+  <path class="fine" d="M36 455 L36 473 M37 535 L37 555 M37 591 L37 608 M37 646 L37 663 M37 704 L37 722"/>
+</g>
+
+<g class="mid">
+  <!-- lower tower rising from the street -->
+  <path class="line" d="M0 818 L72 773 L134 821 L134 1088"/>
+  <path class="line" d="M72 773 L72 1126"/>
+  <path class="line" d="M134 821 L206 792 L282 846 L282 1132"/>
+  <path class="line" d="M206 792 L206 1138"/>
+  <path class="fine" d="M84 812 L126 848 L126 884"/>
+  <path class="fine" d="M86 848 L126 880"/>
+  <path class="fine" d="M86 889 L126 921"/>
+  <path class="fine" d="M86 930 L126 962"/>
+  <path class="fine" d="M86 971 L126 1003"/>
+  <path class="fine" d="M86 1012 L126 1044"/>
+  <path class="fine" d="M220 842 L266 875 L266 1128"/>
+  <path class="fine" d="M220 889 L266 922"/>
+  <path class="fine" d="M220 935 L266 968"/>
+  <path class="fine" d="M220 981 L266 1014"/>
+  <path class="fine" d="M220 1027 L266 1060"/>
+</g>
+
+<g class="strong">
+  <!-- foreground commercial block and podium -->
+  <path class="line" d="M0 1127 L86 1110 L86 1097 L118 1089 L118 1078 L202 1112 L202 1124 L255 1148"/>
+  <path class="line" d="M0 1158 L92 1141 L92 1124 L204 1156 L255 1176"/>
+  <path class="line" d="M82 1144 L82 1254 L232 1254 L232 1160"/>
+  <path class="line" d="M118 1164 L118 1254"/>
+  <path class="line" d="M165 1174 L165 1254"/>
+  <path class="line" d="M209 1186 L209 1254"/>
+  <path class="fine" d="M92 1124 L205 1157"/>
+  <path class="fine" d="M92 1136 L205 1169"/>
+  <path class="fine" d="M99 1098 L194 1134"/>
+</g>
+
+<g class="soft">
+  <!-- landscaping and street lines -->
+  <path class="line" d="M0 1235 C10 1204 40 1204 49 1230 C59 1215 83 1225 79 1247 C95 1248 105 1263 99 1280"/>
+  <path class="fine" d="M50 1242 V1280 M32 1263 V1280 M71 1266 V1280"/>
+  <path class="fine" d="M0 1268 C78 1251 160 1234 321 1220"/>
+  <path class="fine" d="M0 1288 C112 1265 226 1241 360 1225"/>
+  <path class="fine" d="M116 1276 C178 1264 232 1256 300 1254"/>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 720" fill="none" color="#7A0D14" aria-label="Magudam Builders tall building line-art">
+<defs>
+  <style>
+    .line{fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;}
+    .fine{fill:none;stroke:currentColor;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;}
+    .soft{opacity:.42}.mid{opacity:.55}.strong{opacity:.72}
+  </style>
+</defs>
+<g class="mid">
+  <path class="line" d="M0 88 L68 28 L108 58 L108 222"/>
+  <path class="line" d="M68 28 L68 196 L108 222"/>
+  <path class="line" d="M108 222 L178 276 L178 690"/>
+  <path class="line" d="M108 222 L108 664"/>
+  <path class="fine" d="M34 98 L50 88 L50 112 L34 121 Z"/>
+  <path class="fine" d="M34 161 L50 152 L50 176 L34 185 Z"/>
+  <path class="fine" d="M34 226 L55 214"/>
+  <path class="fine" d="M34 283 L63 267"/>
+  <path class="fine" d="M34 316 L71 295"/>
+  <path class="fine" d="M34 367 L68 348"/>
+  <path class="fine" d="M34 422 L74 400"/>
+  <path class="fine" d="M34 478 L78 454"/>
+  <path class="fine" d="M34 535 L80 509"/>
+  <path class="fine" d="M34 591 L82 564"/>
+  <path class="fine" d="M36 284 L36 302 M37 367 L37 386 M37 422 L37 440 M37 478 L37 496 M37 535 L37 553"/>
+</g>
+</svg>

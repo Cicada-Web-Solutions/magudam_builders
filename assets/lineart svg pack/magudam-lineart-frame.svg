@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" fill="none" color="#7A0D14" aria-label="Magudam Builders website frame line-art">
+<defs>
+  <style>
+    .line{fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;}
+    .fine{fill:none;stroke:currentColor;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;}
+    .soft{opacity:.42}.mid{opacity:.55}.strong{opacity:.72}
+  </style>
+</defs>
+<rect x="12" y="12" width="1416" height="876" rx="0" class="line strong" stroke-width="3"/>
+<g transform="translate(0 90) scale(.62)">
+  <path class="line soft" d="M0 257 L67 197 L107 228 L107 392"/>
+  <path class="line soft" d="M67 197 L67 366 L107 392"/>
+  <path class="line soft" d="M107 392 L177 446 L177 815"/>
+  <path class="line soft" d="M107 392 L107 788"/>
+  <path class="fine soft" d="M34 268 L50 258 L50 282 L34 291 Z M34 331 L50 322 L50 346 L34 355 Z M34 396 L54 385 M34 453 L62 438 M34 486 L70 466 M34 536 L66 518 M34 591 L72 570 M34 647 L76 624 M34 704 L77 679 M34 759 L79 734"/>
+</g>
+<g transform="translate(0 540) scale(.74)">
+  <path class="line mid" d="M0 8 L72 0 L134 48 L134 315"/>
+  <path class="line mid" d="M72 0 L72 353"/>
+  <path class="line mid" d="M134 48 L206 19 L282 73 L282 359"/>
+  <path class="line mid" d="M206 19 L206 365"/>
+  <path class="fine mid" d="M86 75 L126 107 M86 116 L126 148 M86 157 L126 189 M86 198 L126 230 M220 116 L266 149 M220 162 L266 195 M220 208 L266 241"/>
+  <path class="line strong" d="M0 354 L86 337 L86 324 L118 316 L118 305 L202 339 L202 351 L255 375"/>
+  <path class="line strong" d="M0 385 L92 368 L92 351 L204 383 L255 403"/>
+</g>
+</svg>

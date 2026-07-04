@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 470" fill="none" color="#7A0D14" aria-label="Magudam Builders city base line-art">
+<defs>
+  <style>
+    .line{fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;}
+    .fine{fill:none;stroke:currentColor;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round;}
+    .soft{opacity:.42}.mid{opacity:.55}.strong{opacity:.72}
+  </style>
+</defs>
+<g class="mid">
+  <path class="line" d="M0 8 L72 0 L134 48 L134 315"/>
+  <path class="line" d="M72 0 L72 353"/>
+  <path class="line" d="M134 48 L206 19 L282 73 L282 359"/>
+  <path class="line" d="M206 19 L206 365"/>
+  <path class="fine" d="M84 39 L126 75 L126 111"/>
+  <path class="fine" d="M86 75 L126 107"/>
+  <path class="fine" d="M86 116 L126 148"/>
+  <path class="fine" d="M86 157 L126 189"/>
+  <path class="fine" d="M86 198 L126 230"/>
+  <path class="fine" d="M86 239 L126 271"/>
+  <path class="fine" d="M220 69 L266 102 L266 355"/>
+  <path class="fine" d="M220 116 L266 149"/>
+  <path class="fine" d="M220 162 L266 195"/>
+  <path class="fine" d="M220 208 L266 241"/>
+  <path class="fine" d="M220 254 L266 287"/>
+</g>
+<g class="strong">
+  <path class="line" d="M0 354 L86 337 L86 324 L118 316 L118 305 L202 339 L202 351 L255 375"/>
+  <path class="line" d="M0 385 L92 368 L92 351 L204 383 L255 403"/>
+  <path class="line" d="M82 371 L82 462 L232 462 L232 387"/>
+  <path class="line" d="M118 391 L118 462"/>
+  <path class="line" d="M165 401 L165 462"/>
+  <path class="line" d="M209 413 L209 462"/>
+  <path class="fine" d="M92 351 L205 384"/>
+  <path class="fine" d="M92 363 L205 396"/>
+  <path class="fine" d="M99 325 L194 361"/>
+</g>
+</svg>
