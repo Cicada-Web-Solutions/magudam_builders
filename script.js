@@ -14,150 +14,70 @@ const phones = {
   saravanan: "8838125001"
 };
 
-const makeFiles = (prefix, count) => Array.from({ length: count }, (_, index) => {
-  return `${prefix}-${String(index + 1).padStart(2, "0")}.jpeg`;
-});
+function assetUrl(folder, file) {
+  return `./new_assets/${[folder, file].map((segment) => encodeURIComponent(segment)).join("/")}`;
+}
 
-function titleFromFile(file) {
-  const name = file.split("/").pop().replace(/\.[^.]+$/, "");
-  const conciseLabels = [
-    ["residential-elevation-concept", "Elevation Concept"],
-    ["modular-cupboard-work", "Cupboard Work"],
-    ["bedroom-interior-render", "Bedroom Interior"],
-    ["pooja-unit-design", "Pooja Unit"],
-    ["ceiling-roof-work", "Ceiling Work"],
-    ["upvc-storage-work", "UPVC Storage"],
-    ["interior-design-render", "Interior Design"],
-    ["prakash-structure-progress", "Prakash Site"],
-    ["sankagiri-site-progress", "Sankagiri Site"]
-  ];
+function folderSlug(name) {
+  return name
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
 
-  for (const [prefix, label] of conciseLabels) {
-    if (name.startsWith(`${prefix}-`)) {
-      return `${label} ${name.slice(prefix.length + 1)}`;
-    }
+function displayFolderName(name) {
+  return name
+    .replace(/\bsir\b/gi, "Sir")
+    .replace(/\bsite\b/gi, "Site")
+    .replace(/\bpvc\b/gi, "PVC")
+    .replace(/\bupvc\b/gi, "UPVC");
+}
+
+function cleanAssetLabel(file, folder) {
+  const folderLabel = displayFolderName(folder);
+  let label = file
+    .replace(/\.[^.]+$/, "")
+    .replace(/\s*\(\d+\)\s*$/g, "")
+    .replace(/(?:[-\s])\d{1,2}-\d{1,2}-\d{4}(?:-\d+)?$/g, "")
+    .replace(/[-_\s]+\d+$/g, "")
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (
+    !label ||
+    /^\d+$/.test(label) ||
+    /^(img|fb img|file)\b/i.test(label) ||
+    /^[a-f0-9]{12,}$/i.test(label) ||
+    label.length > 54
+  ) {
+    if (/interior/i.test(folderLabel)) return "Interior Design";
+    if (/kitchen/i.test(folderLabel)) return "Modular Kitchen";
+    if (/wardrobe/i.test(folderLabel)) return "Wardrobe Design";
+    if (/pooja/i.test(folderLabel)) return "Pooja Unit";
+    if (/pvc|upvc/i.test(folderLabel)) return "PVC & UPVC Work";
+    if (/elevation/i.test(folderLabel)) return "Elevation Design";
+    return "Project View";
   }
 
-  const oneOffNames = {
-    "muthunayakanpatty-site-material-yard": "Site Material Yard",
-    "muthunayakanpatty-completed-exterior-front": "Completed Exterior Front",
-    "muthunayakanpatty-interior-finishing-work": "Interior Finishing",
-    "muthunayakanpatty-balcony-facade-detail": "Balcony Facade",
-    "pannapatty-brickwork-stage": "Brickwork Stage",
-    "pannapatty-structure-progress": "Structure Progress",
-    "pannapatty-foundation-formwork": "Foundation Formwork",
-    "pannapatty-site-earthwork": "Site Earthwork"
-  };
-
-  if (oneOffNames[name]) return oneOffNames[name];
-
-  return name
-    .split("-")
+  const acronyms = new Set(["PVC", "UPVC", "MS", "SS", "2D", "3D"]);
+  return label
+    .split(" ")
     .map((word) => {
-      if (word.toLowerCase() === "upvc") return "UPVC";
-      return word.charAt(0).toUpperCase() + word.slice(1);
+      const upper = word.toUpperCase();
+      if (acronyms.has(upper)) return upper;
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
     })
     .join(" ");
 }
-
-const galleryFolders = [
-  {
-    folder: "Designs",
-    label: "Designs",
-    caption: "Residential elevation concept for planning and facade decisions.",
-    filters: ["All", "Designs"],
-    featured: [1, 3, 7, 16, 19, 23, 31, 33],
-    wide: [3, 16, 31],
-    files: makeFiles("residential-elevation-concept", 34)
-  },
-  {
-    folder: "Interiors",
-    label: "Interiors",
-    caption: "Interior finish, kitchen, cupboard, ceiling, and pooja unit reference.",
-    filters: ["All", "Interiors"],
-    featured: [8, 10, 19, 22, 44, 45, 47, 49, 55, 58, 62, 64],
-    wide: [44, 47, 50, 58],
-    files: [
-      ...makeFiles("Cupboards/modular-cupboard-work", 8),
-      ...makeFiles("Interior_2/bedroom-interior-render", 11),
-      ...makeFiles("Pooja Unit/pooja-unit-design", 6),
-      ...makeFiles("Roofing/ceiling-roof-work", 5),
-      ...makeFiles("UPVC Cardboard Works/upvc-storage-work", 14),
-      ...makeFiles("interior-design-render", 22)
-    ]
-  },
-  {
-    folder: "Muthunayakanpatty",
-    label: "Muthunayakanpatty",
-    caption: "Finished exterior, balcony, and interior finishing references.",
-    filters: ["All", "Site Projects", "Muthunayakanpatty"],
-    featured: [1, 3],
-    wide: [1],
-    files: [
-      "muthunayakanpatty-site-material-yard.jpeg",
-      "muthunayakanpatty-completed-exterior-front.jpeg",
-      "muthunayakanpatty-interior-finishing-work.jpeg",
-      "muthunayakanpatty-balcony-facade-detail.jpeg"
-    ]
-  },
-  {
-    folder: "Pannapatty",
-    label: "Pannapatty",
-    caption: "Foundation, brickwork, and structure progress references.",
-    filters: ["All", "Site Projects", "Pannapatty"],
-    featured: [1, 2],
-    files: [
-      "pannapatty-brickwork-stage.jpeg",
-      "pannapatty-structure-progress.jpeg",
-      "pannapatty-foundation-formwork.jpeg",
-      "pannapatty-site-earthwork.jpeg"
-    ]
-  },
-  {
-    folder: "Prakash",
-    label: "Prakash",
-    caption: "Structure-stage progress and supervised site execution.",
-    filters: ["All", "Site Projects", "Prakash"],
-    featured: [0, 1, 4, 6],
-    wide: [1, 4],
-    files: makeFiles("prakash-structure-progress", 7)
-  },
-  {
-    folder: "Sankagiri",
-    label: "Sankagiri",
-    caption: "Site preparation, structure, and completed exterior references.",
-    filters: ["All", "Site Projects", "Sankagiri"],
-    featured: [4, 7, 8],
-    wide: [7, 8],
-    files: makeFiles("sankagiri-site-progress", 9)
-  }
-];
-
-const galleryItems = galleryFolders.flatMap((folder) => {
-  const featured = new Set(folder.featured || []);
-  const wide = new Set(folder.wide || []);
-
-  return folder.files.map((file, index) => {
-    const sequence = String(index + 1).padStart(2, "0");
-    return {
-      type: "image",
-      src: `assets/${folder.folder}/${file}`,
-      title: titleFromFile(file),
-      caption: folder.caption,
-      category: folder.label,
-      filters: folder.filters,
-      size: wide.has(index) ? "is-wide" : "",
-      alt: `${folder.label} project image ${sequence}`,
-      featured: featured.has(index)
-    };
-  });
-});
 
 document.addEventListener("DOMContentLoaded", () => {
   initReducedMotion();
   registerGsap();
   setCurrentYear();
-  renderGallery();
+  initLucideIcons();
+  initFolderGallery();
   initLenis();
   initPreloader();
   initNavbar();
@@ -170,7 +90,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initMagneticButtons();
   initInteractiveCards();
   initCursorGraphReveal();
-  initGalleryFilters();
   initLightbox();
   initPackageComparison();
   initEstimator();
@@ -193,9 +112,14 @@ function registerGsap() {
 }
 
 function setCurrentYear() {
-  const yearNode = document.querySelector("[data-year]");
-  if (yearNode) {
+  document.querySelectorAll("[data-year]").forEach((yearNode) => {
     yearNode.textContent = new Date().getFullYear();
+  });
+}
+
+function initLucideIcons() {
+  if (window.lucide?.createIcons) {
+    window.lucide.createIcons({ attrs: { "stroke-width": 1.8 } });
   }
 }
 
@@ -317,9 +241,10 @@ function initNavbar() {
   window.addEventListener("scroll", updateHeader, { passive: true });
   window.addEventListener("resize", updateHeader);
 
-  if (location.pathname.toLowerCase().endsWith("gallery.html")) {
+  const currentPage = document.body.dataset.page;
+  if (currentPage === "gallery" || currentPage === "packages") {
     links.forEach((link) => {
-      link.classList.toggle("active", link.getAttribute("href")?.includes("gallery.html"));
+      link.classList.toggle("active", link.getAttribute("href")?.includes(`${currentPage}.html`));
     });
   }
 
@@ -552,132 +477,160 @@ function initCursorGraphReveal() {
   });
 }
 
-function initGalleryFilters() {
-  const buttons = document.querySelectorAll("[data-filter]");
-  const jumps = document.querySelectorAll("[data-gallery-jump]");
+function initFolderGallery() {
+  const folderGrid = document.querySelector("[data-gallery-folder-grid]");
+  const directory = document.querySelector("[data-gallery-directory]");
+  const album = document.querySelector("[data-gallery-album]");
+  const albumGrid = document.querySelector("[data-album-grid]");
+  const albumTitle = document.querySelector("[data-album-title]");
+  const albumCount = document.querySelector("[data-album-count]");
+  const backButton = document.querySelector("[data-gallery-back]");
+  const folders = (window.MAGUDAM_GALLERY_FOLDERS || []).filter((folder) => folder.files?.length);
 
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-      setGalleryFilter(filter);
-    });
-  });
+  if (!folderGrid || !directory || !album || !albumGrid || !folders.length) return;
 
-  jumps.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.galleryJump;
-      setGalleryFilter(filter);
-    });
-  });
-}
+  const folderBySlug = new Map(folders.map((folder) => [folderSlug(folder.name), folder]));
+  const totalImages = folders.reduce((total, folder) => total + folder.files.length, 0);
+  const coverPreferences = {
+    "Govindharaj Sir Site": "Roofing.jpg",
+    "Interiors": "Living View-1.jpg",
+    "Kakapalayam Site": "Final.jpg",
+    "Karuppur site": "Final.png",
+    "Muthunayakanpatty Site": "Final.jpg",
+    "Omalur Site": "Final.jpg",
+    "Pannapatty Site": "Final.jpg",
+    "Prakash Sir Site": "Final (1).png",
+    "Sankagiri Site": "Final (1).JPG",
+    "SVR Grand Pondicherry": "Final (1).jpg",
+    "Vimal Sir Site": "Final.jpg"
+  };
 
-function setGalleryFilter(filter) {
-  state.activeFilter = filter;
-  document.querySelectorAll("[data-filter]").forEach((button) => {
-    button.classList.toggle("active", button.dataset.filter === filter);
-  });
-  renderGallery(filter);
-  initLightbox();
-  initSvgLineAnimations();
-  if (window.ScrollTrigger) {
-    ScrollTrigger.refresh();
-  }
-}
+  document.querySelector("[data-gallery-total]")?.replaceChildren(String(totalImages));
+  document.querySelector("[data-gallery-folder-total]")?.replaceChildren(String(folders.length));
 
-function renderGallery(filter = state.activeFilter) {
-  const items = galleryItems.filter((item) => item.filters.includes(filter));
-  state.filteredImages = items.filter((item) => item.type === "image");
-  const grids = document.querySelectorAll("[data-gallery-grid], [data-full-gallery-grid]");
-  if (!grids.length) return;
+  const coverFor = (folder) => {
+    const preferred = coverPreferences[folder.name];
+    if (preferred && folder.files.includes(preferred)) return preferred;
+    return folder.files.find((file) => /^final(?:\s*\(\d+\))?\./i.test(file)) || folder.files[0];
+  };
 
-  grids.forEach((grid) => {
-    const limit = Number(grid.dataset.galleryLimit || 0);
-    const isPreview = grid.hasAttribute("data-gallery-preview");
-    let visibleItems = items;
-
-    if (isPreview && filter === "All") {
-      const featuredItems = items.filter((item) => item.featured);
-      visibleItems = featuredItems.length ? featuredItems : items;
-    }
-
-    if (limit > 0) {
-      visibleItems = visibleItems.slice(0, limit);
-    }
-
-    renderGalleryGrid(grid, visibleItems);
-  });
-}
-
-function renderGalleryGrid(grid, items) {
-  grid.innerHTML = items.map((item, index) => {
-    if (item.type === "image") {
-      return `
-        <article class="gallery-card has-image ${item.size}" data-gallery-index="${index}" data-image-src="${item.src}" data-image-alt="${item.alt}" data-image-title="${item.title}">
-          <img src="${item.src}" alt="${item.alt}" loading="lazy">
-          <div class="gallery-card__shade"></div>
-          <div class="gallery-card__content">
-            <h3>${item.title}</h3>
-          </div>
-        </article>
-      `;
-    }
+  folderGrid.innerHTML = folders.map((folder) => {
+    const slug = folderSlug(folder.name);
+    const label = displayFolderName(folder.name);
+    const cover = assetUrl(folder.name, coverFor(folder));
 
     return `
-      <article class="gallery-card gallery-card--drawing ${item.size}">
-        <div class="gallery-drawing">
-          <div class="blueprint-grid" aria-hidden="true"></div>
-          ${getGalleryDrawing(item.variant)}
-        </div>
-        <div class="gallery-card__content">
-          <h3>${item.title}</h3>
-        </div>
-      </article>
+      <button class="gallery-folder-card" type="button" data-folder-slug="${slug}" aria-label="Open ${label} folder">
+        <span class="gallery-folder-card__media">
+          <img src="${cover}" alt="" loading="lazy">
+          <span class="gallery-folder-card__count">${folder.files.length} images</span>
+        </span>
+        <span class="gallery-folder-card__body">
+          <small>Project folder</small>
+          <strong>${label}</strong>
+          <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </span>
+      </button>
     `;
   }).join("");
 
-  if (window.gsap && !state.reducedMotion) {
-    gsap.fromTo(grid.children, { autoAlpha: 0, y: 18 }, {
-      autoAlpha: 1,
-      y: 0,
-      duration: 0.42,
-      stagger: 0.04,
-      ease: "power2.out"
-    });
-  }
-}
-
-function getGalleryDrawing(variant) {
-  const drawings = {
-    site: `
-      <svg class="line-draw" viewBox="0 0 180 140" aria-hidden="true">
-        <path d="M20 120H160M36 120V48L90 18L144 48V120M90 18V120M56 76h22M102 76h22M56 98h68"></path>
-        <path d="M20 120l16-72M144 48l16 72M36 48h108"></path>
-      </svg>
-    `,
-    interior: `
-      <svg class="line-draw" viewBox="0 0 180 140" aria-hidden="true">
-        <path d="M24 106h132M38 106V46h104v60M52 58h76M52 74h34M100 74h28M64 106V86h52v20"></path>
-        <path d="M38 46l22-22h82M142 46l14-18M54 106v14M126 106v14"></path>
-      </svg>
-    `,
-    design: `
-      <svg class="line-draw" viewBox="0 0 180 140" aria-hidden="true">
-        <rect x="26" y="22" width="128" height="96"></rect>
-        <path d="M26 58h54V22M80 58v60M80 88h74M118 88v30M42 72h22M102 38h34M102 54h34"></path>
-        <path d="M18 118h144M26 22L18 14M154 22l8-8M26 118l-8 8M154 118l8 8"></path>
-      </svg>
-    `
+  const showDirectory = ({ scroll = false } = {}) => {
+    album.hidden = true;
+    directory.hidden = false;
+    state.filteredImages = [];
+    if (scroll) {
+      document.querySelector("#gallery")?.scrollIntoView({
+        behavior: state.reducedMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    }
   };
 
-  return drawings[variant] || drawings.site;
+  const openFolder = (folder, { updateHistory = true, scroll = false } = {}) => {
+    const label = displayFolderName(folder.name);
+    const items = folder.files.map((file) => ({
+      src: assetUrl(folder.name, file),
+      title: cleanAssetLabel(file, folder.name),
+      alt: `${label}: ${cleanAssetLabel(file, folder.name)}`
+    }));
+
+    albumTitle.textContent = label;
+    albumCount.textContent = String(items.length);
+    albumGrid.innerHTML = items.map((item) => `
+      <article class="gallery-card has-image" data-image-src="${item.src}" data-image-alt="${item.alt}" data-image-title="${item.title}">
+        <img src="${item.src}" alt="${item.alt}" loading="lazy">
+        <div class="gallery-card__shade"></div>
+        <div class="gallery-card__content">
+          <span>${label}</span>
+          <h3>${item.title}</h3>
+        </div>
+      </article>
+    `).join("");
+
+    directory.hidden = true;
+    album.hidden = false;
+
+    if (updateHistory) {
+      window.history.pushState({ galleryFolder: folderSlug(folder.name) }, "", `#${folderSlug(folder.name)}`);
+    }
+
+    initLightbox();
+    initLucideIcons();
+
+    if (window.ScrollTrigger) {
+      ScrollTrigger.refresh();
+    }
+
+    if (scroll) {
+      document.querySelector("#gallery")?.scrollIntoView({
+        behavior: state.reducedMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    }
+  };
+
+  const syncFromHash = ({ scroll = false } = {}) => {
+    const slug = decodeURIComponent(location.hash.slice(1));
+    const folder = folderBySlug.get(slug);
+    if (folder) {
+      openFolder(folder, { updateHistory: false, scroll });
+    } else {
+      showDirectory({ scroll });
+    }
+  };
+
+  folderGrid.addEventListener("click", (event) => {
+    const card = event.target.closest("[data-folder-slug]");
+    if (!card) return;
+    const folder = folderBySlug.get(card.dataset.folderSlug);
+    if (folder) openFolder(folder, { scroll: true });
+  });
+
+  backButton?.addEventListener("click", () => {
+    window.history.pushState({}, "", location.pathname + location.search);
+    showDirectory({ scroll: true });
+  });
+
+  window.addEventListener("popstate", () => syncFromHash());
+  syncFromHash();
+  initLucideIcons();
 }
 
 function initLightbox() {
-  const cards = document.querySelectorAll(".gallery-card.has-image");
+  const cards = Array.from(document.querySelectorAll(".gallery-card.has-image"));
   const lightbox = document.querySelector("[data-lightbox]");
   if (!lightbox) return;
 
+  state.filteredImages = cards.map((card) => ({
+    src: card.dataset.imageSrc,
+    alt: card.dataset.imageAlt || "Magudam Builders project image",
+    title: card.dataset.imageTitle || "Project image"
+  }));
+
   cards.forEach((card) => {
+    if (card.dataset.lightboxBound === "true") return;
+    card.dataset.lightboxBound = "true";
+
     card.addEventListener("click", () => {
       const src = card.dataset.imageSrc;
       const index = state.filteredImages.findIndex((item) => item.src === src);
@@ -788,16 +741,14 @@ function initEstimator() {
   const form = document.querySelector("[data-estimator-form]");
   const areaInput = document.querySelector("#estimate-area");
   const packageSelect = document.querySelector("#estimate-package");
-  const workSelect = document.querySelector("#estimate-work");
   const result = document.querySelector("[data-estimate-result]");
   const whatsapp = document.querySelector("[data-estimate-whatsapp]");
 
-  if (!form || !areaInput || !packageSelect || !workSelect || !result || !whatsapp) return;
+  if (!form || !areaInput || !packageSelect || !result || !whatsapp) return;
 
   const calculate = () => {
     const area = Number(areaInput.value);
     const packageType = packageSelect.value;
-    const workType = workSelect.value;
 
     if (!area || area <= 0) {
       result.querySelector("strong").textContent = "\u20B90";
@@ -808,17 +759,20 @@ function initEstimator() {
       return;
     }
 
-    const rate = getPackageRate(packageType, workType, area);
+    const rate = getPackageRate(packageType);
     const amount = area * rate;
-    const packageLabel = packageType === "mid" ? "MID Package" : "TOP Package";
-    const workLabel = workType === "material" ? "Material + Labour" : "Labour Only";
+    const packageLabels = {
+      basic: "Basic Package",
+      elegant: "Elegant Package",
+      luxury: "Luxury Package"
+    };
+    const packageLabel = packageLabels[packageType] || packageLabels.basic;
     const formattedAmount = formatCurrency(amount);
     const formula = `${area} sq.ft x ${formatCurrency(rate)} = ${formattedAmount}`;
     const message = [
       "Hello Magudam Builders, I would like to discuss this quick estimate.",
       `Package: ${packageLabel}`,
       `Area: ${area} sq.ft`,
-      `Work type: ${workLabel}`,
       `Estimated amount: ${formattedAmount}`,
       `Formula: ${formula}`
     ].join("\n");
@@ -839,15 +793,14 @@ function initEstimator() {
   calculate();
 }
 
-function getPackageRate(packageType, workType, area) {
-  if (packageType === "mid") {
-    if (area >= 600 && area <= 1200) {
-      return workType === "material" ? 2550 : 910;
-    }
-    return workType === "material" ? 2350 : 900;
-  }
+function getPackageRate(packageType) {
+  const rates = {
+    basic: 2200,
+    elegant: 2500,
+    luxury: 2700
+  };
 
-  return workType === "material" ? 2500 : 920;
+  return rates[packageType] || rates.basic;
 }
 
 function formatCurrency(amount) {

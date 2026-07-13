@@ -3,27 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Magudam Builders Gallery | Designs, Interiors &amp; Site Projects</title>
-  <meta name="description" content="Explore Magudam Builders project gallery with residential designs, interiors, finished exteriors, and site project photos from Salem and nearby areas.">
+  <title>Magudam Builders Project Gallery | Salem</title>
+  <meta name="description" content="Explore Magudam Builders projects folder by folder, including completed homes, commercial work, interiors, elevations, kitchens, wardrobes, and site progress.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#69090b">
   <meta property="og:title" content="Magudam Builders Project Gallery">
-  <meta property="og:description" content="Designs, interiors, finished exteriors, and site projects by Magudam Builders.">
+  <meta property="og:description" content="Completed projects, interiors, elevations, and supervised construction work by Magudam Builders.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./assets/hero.jpeg">
-  <link rel="icon" href="./assets/logo_vector.svg" type="image/svg+xml">
+  <meta property="og:image" content="./new_assets/Prakash%20Sir%20Site/Final%20(1).png">
+  <link rel="icon" href="./new_assets/logo_vector.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=brand-redesign-4">
+  <link rel="stylesheet" href="./style.css?v=brand-redesign-5">
 </head>
-<body>
+<body class="inner-page gallery-directory-page" data-page="gallery">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <header class="site-header" data-header>
+
+  <header class="site-header scrolled" data-header>
     <nav class="nav-shell" aria-label="Primary navigation">
       <a class="brand" href="./index.html#home" aria-label="Magudam Builders home">
-        <img src="./assets/logo_vector.svg" alt="Magudam Builders logo">
+        <img src="./new_assets/logo_vector.svg" alt="Magudam Builders logo">
         <span>Magudam Builders</span>
       </a>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
@@ -37,52 +38,59 @@
           <li><a href="./index.html#about" class="nav-link">About</a></li>
           <li><a href="./index.html#services" class="nav-link">Services</a></li>
           <li><a href="./index.html#projects" class="nav-link">Projects</a></li>
-          <li><a href="./gallery.html" class="nav-link active">Gallery</a></li>
-          <li><a href="./index.html#packages" class="nav-link">Packages</a></li>
+          <li><a href="./packages.html" class="nav-link">Packages</a></li>
           <li><a href="./index.html#process" class="nav-link">Process</a></li>
         </ul>
         <div class="nav-actions">
-          <a class="btn btn--small btn--solid magnetic" href="./index.html#contact" data-magnetic>Contact</a>
+          <a class="btn btn--small btn--solid magnetic" href="./index.html#contact" data-magnetic>Enquiry</a>
         </div>
       </div>
     </nav>
   </header>
 
   <main id="main">
-    <section class="gallery-page-hero">
-      <div class="container gallery-page-hero__content reveal">
+    <section class="inner-hero gallery-directory-hero">
+      <img class="inner-hero__image" src="./new_assets/Prakash%20Sir%20Site/Final%20(1).png" alt="" aria-hidden="true">
+      <div class="inner-hero__overlay"></div>
+      <div class="container inner-hero__content reveal">
         <p class="eyebrow">Project Gallery</p>
-        <h1 class="split-title">Designs, Interiors &amp; Finished Site Projects</h1>
-        <p>Browse residential elevation concepts, interior finishes, completed exteriors, and supervised site progress from Magudam Builders.</p>
-        <div class="gallery-stats" aria-label="Gallery categories">
-          <span>124 images</span>
-          <span>Designs</span>
-          <span>Interiors</span>
-          <span>Site Projects</span>
+        <h1 class="split-title">Every project, organised site by site.</h1>
+        <p>Open a folder to explore its completed views, construction stages, interiors, and design details.</p>
+        <div class="gallery-stats" aria-label="Gallery summary">
+          <span><strong data-gallery-total>435</strong> images</span>
+          <span><strong data-gallery-folder-total>16</strong> folders</span>
         </div>
       </div>
     </section>
 
-    <section class="section gallery-page" id="gallery">
+    <section class="section gallery-directory" id="gallery">
       <div class="container">
-        <div class="section-head section-head--split">
+        <div class="section-head section-head--split gallery-directory__head">
           <div>
-            <p class="eyebrow">All Works</p>
-            <h2 class="section-title split-title">Filter by project type or location.</h2>
+            <p class="eyebrow">Browse By Folder</p>
+            <h2 class="section-title split-title">Choose a site or a work category.</h2>
           </div>
-          <p>Each image uses a concise project label so the work stays visible.</p>
+          <p>Project names stay intact while image filenames are cleaned into simple, readable labels.</p>
         </div>
-        <div class="filter-bar" aria-label="Gallery filters">
-          <button class="filter-btn active" type="button" data-filter="All">All</button>
-          <button class="filter-btn" type="button" data-filter="Designs">Designs</button>
-          <button class="filter-btn" type="button" data-filter="Interiors">Interiors</button>
-          <button class="filter-btn" type="button" data-filter="Site Projects">Site Projects</button>
-          <button class="filter-btn" type="button" data-filter="Muthunayakanpatty">Muthunayakanpatty</button>
-          <button class="filter-btn" type="button" data-filter="Pannapatty">Pannapatty</button>
-          <button class="filter-btn" type="button" data-filter="Prakash">Prakash</button>
-          <button class="filter-btn" type="button" data-filter="Sankagiri">Sankagiri</button>
+
+        <div data-gallery-directory>
+          <div class="gallery-folder-grid" data-gallery-folder-grid aria-live="polite"></div>
         </div>
-        <div class="gallery-grid gallery-grid--full" data-full-gallery-grid aria-live="polite"></div>
+
+        <div class="gallery-album" data-gallery-album hidden>
+          <button class="album-back" type="button" data-gallery-back>
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>All folders</span>
+          </button>
+          <div class="gallery-album__head">
+            <div>
+              <p class="eyebrow">Project Folder</p>
+              <h2 data-album-title>Project</h2>
+            </div>
+            <p><strong data-album-count>0</strong> images</p>
+          </div>
+          <div class="gallery-grid gallery-grid--album" data-album-grid aria-live="polite"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -90,7 +98,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="./assets/logo_vector.svg" alt="Magudam Builders logo">
+        <img src="./new_assets/logo_vector.svg" alt="Magudam Builders logo">
         <h2>Magudam Builders</h2>
         <p>Build Your Dreams With Us</p>
       </div>
@@ -100,21 +108,20 @@
         <a href="./index.html#services">Services</a>
         <a href="./index.html#projects">Projects</a>
         <a href="./gallery.html">Gallery</a>
-        <a href="./index.html#contact">Contact</a>
+        <a href="./packages.html">Packages</a>
       </div>
       <div>
-        <h3>Gallery</h3>
-        <a href="#gallery" data-gallery-jump="Designs">Designs</a>
-        <a href="#gallery" data-gallery-jump="Interiors">Interiors</a>
-        <a href="#gallery" data-gallery-jump="Site Projects">Site Projects</a>
+        <h3>Services</h3>
+        <a href="./index.html#services">Building Construction</a>
+        <a href="./index.html#services">Planning &amp; Estimation</a>
+        <a href="./index.html#services">Interiors &amp; Renovation</a>
+        <a href="./index.html#services">Plan Approval &amp; Surveying</a>
       </div>
       <div>
-        <h3>Package PDFs</h3>
-        <a href="./assets/MID%20Estimation.pdf" target="_blank" rel="noopener">MID Estimation PDF</a>
-        <a href="./assets/TOP%20Estimation.pdf" target="_blank" rel="noopener">TOP Estimation PDF</a>
-        <h3 class="footer-subhead">Contact</h3>
+        <h3>Contact</h3>
         <a href="tel:8825763632">Sri Balaji: 88257 63632</a>
         <a href="tel:8838125001">Saravanan: 88381 25001</a>
+        <a href="./index.html#contact">Send an enquiry</a>
       </div>
       <address>
         <h3>Address</h3>
@@ -144,10 +151,12 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12l7-7z"></path></svg>
   </button>
 
+  <script src="https://unpkg.com/lucide@1.21.0/dist/umd/lucide.min.js" defer></script>
   <script src="./assets/vendor/gsap.min.js" defer></script>
   <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="./assets/vendor/lenis.min.js" defer></script>
   <script src="./assets/vendor/split-type.min.js" defer></script>
-  <script src="./script.js?v=brand-redesign-4" defer></script>
+  <script src="./gallery-data.js?v=1" defer></script>
+  <script src="./script.js?v=brand-redesign-5" defer></script>
 </body>
 </html>
