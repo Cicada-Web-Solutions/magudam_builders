@@ -504,6 +504,9 @@ function initFolderGallery() {
     "SVR Grand Pondicherry": "Final (1).jpg",
     "Vimal Sir Site": "Final.jpg"
   };
+  const coverOverrides = {
+    "Sankagiri Site": "./new_assets/about.jpeg"
+  };
 
   document.querySelector("[data-gallery-total]")?.replaceChildren(String(totalImages));
   document.querySelector("[data-gallery-folder-total]")?.replaceChildren(String(folders.length));
@@ -517,7 +520,7 @@ function initFolderGallery() {
   folderGrid.innerHTML = folders.map((folder) => {
     const slug = folderSlug(folder.name);
     const label = displayFolderName(folder.name);
-    const cover = assetUrl(folder.name, coverFor(folder));
+    const cover = coverOverrides[folder.name] || assetUrl(folder.name, coverFor(folder));
 
     return `
       <button class="gallery-folder-card" type="button" data-folder-slug="${slug}" aria-label="Open ${label} folder">
