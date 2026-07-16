@@ -49,15 +49,15 @@
   };
 
   const setupMobileMenu = () => {
-    const toggle = $(".menu-toggle");
-    const menu = $("#mobileMenu");
+    const toggle = $("[data-menu-toggle]") || $(".menu-toggle");
+    const menu = $("[data-nav-panel]") || $("#mobileMenu");
     if (!toggle || !menu) return;
 
     const openMenu = () => {
-      menu.hidden = false;
+      if ("hidden" in menu) menu.hidden = false;
       requestAnimationFrame(() => menu.classList.add("is-open"));
       toggle.setAttribute("aria-expanded", "true");
-      toggle.setAttribute("aria-label", "Close navigation menu");
+      toggle.setAttribute("aria-label", "Close menu");
       document.body.classList.add("menu-open");
       setHeaderState();
     };
@@ -65,11 +65,13 @@
     const closeMenu = () => {
       menu.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Open navigation menu");
+      toggle.setAttribute("aria-label", "Open menu");
       document.body.classList.remove("menu-open");
       setHeaderState();
       window.setTimeout(() => {
-        if (toggle.getAttribute("aria-expanded") === "false") menu.hidden = true;
+        if (toggle.getAttribute("aria-expanded") === "false" && menu.id === "mobileMenu") {
+          menu.hidden = true;
+        }
       }, 560);
     };
 

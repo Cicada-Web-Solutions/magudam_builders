@@ -240,60 +240,38 @@
     </div>
     <div class="cursor-dot" aria-hidden="true"></div>
 
-    <header class="site-header" id="siteHeader">
-      <div class="header-inner">
-        <a
-          class="brand"
-          href="index.html#home"
-          aria-label="Magudam Builders home"
-        >
-          <img
-            src="./new_assets/logo_vector.svg"
-            width="200"
-            height="200"
-            alt="Magudam Builders logo"
-          />
+    <header class="site-header site-header--packages" id="siteHeader" data-header>
+      <nav class="nav-shell" aria-label="Primary navigation">
+        <a class="brand" href="./index.html#home" aria-label="Magudam Builders home">
+          <img src="./new_assets/logo_vector.svg" alt="Magudam Builders logo" />
+          <span>Magudam Builders</span>
         </a>
-
-        <nav class="desktop-nav" aria-label="Primary navigation">
-          <a href="index.html#home">Home</a>
-          <a href="index.html#about">About</a>
-          <a href="packages.html" aria-current="page">Packages</a>
-          <a href="gallery.html">Gallery</a>
-          <a href="index.html#contact">Contact</a>
-        </nav>
-
-        <a class="btn btn-small magnetic desktop-cta" href="index.html#contact">
-          <span>Get Quote</span>
-          <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
-        </a>
-
         <button
           class="menu-toggle"
           type="button"
-          aria-label="Open navigation menu"
-          aria-controls="mobileMenu"
+          aria-label="Open menu"
           aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-menu-toggle
         >
           <span></span>
           <span></span>
           <span></span>
         </button>
-      </div>
-
-      <div class="mobile-menu" id="mobileMenu" hidden>
-        <nav aria-label="Mobile navigation">
-          <a href="index.html#home">Home</a>
-          <a href="index.html#about">About</a>
-          <a href="packages.html" aria-current="page">Packages</a>
-          <a href="gallery.html">Gallery</a>
-          <a href="index.html#contact">Contact</a>
-        </nav>
-        <a class="btn btn-primary magnetic" href="index.html#contact">
-          <span>Get Quote</span>
-          <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
-        </a>
-      </div>
+        <div class="nav-panel" id="mobile-menu" data-nav-panel>
+          <ul class="nav-links">
+            <li><a href="./index.html#home" class="nav-link">Home</a></li>
+            <li><a href="./index.html#about" class="nav-link">About</a></li>
+            <li><a href="./index.html#services" class="nav-link">Services</a></li>
+            <li><a href="./index.html#projects" class="nav-link">Projects</a></li>
+            <li><a href="./packages.html" class="nav-link active" aria-current="page">Packages</a></li>
+            <li><a href="./index.html#process" class="nav-link">Process</a></li>
+          </ul>
+          <div class="nav-actions">
+            <a class="btn btn-small btn-primary magnetic" href="./index.html#contact">Enquiry</a>
+          </div>
+        </div>
+      </nav>
     </header>
 
     <main id="main">
@@ -356,19 +334,21 @@
               <h3>Basic Package</h3>
               <p class="package-price">Rs. 2200 / Sq.ft</p>
               <p>
-                A practical package for essential construction needs with
-                reliable structural quality.
+                A practical specification for cost-conscious homes with clear
+                planning, essential structural materials, and standard finish
+                allowances.
               </p>
               <ul class="package-highlight-list">
                 <li>2D floor plan</li>
-                <li>Maha cement, DSRM steel and M20 RCC</li>
-                <li>Isolated footing up to 5 feet depth</li>
-                <li>Standard vitrified and antiskid tile allowances</li>
-                <li>Asian Paints base finish ranges</li>
+                <li>Maha / Priya cement with Pulkit steel</li>
+                <li>Isolated footing up to 4' depth</li>
+                <li>Fly ash work, cut lintel and 10' FFL height</li>
+                <li>Vitrified tiles @ Rs.50/sqft for rooms</li>
+                <li>Sal wood main door and UPVC windows with grill</li>
               </ul>
               <a
                 class="package-card-cta magnetic"
-                href="https://wa.me/918825763632?text=Hello%20Magudam%20Builders%2C%20I%20want%20to%20know%20more%20about%20the%20Basic%20Package%20-%20Rs.%202500%20%2F%20Sq.ft."
+                href="https://wa.me/918825763632?text=Hello%20Magudam%20Builders%2C%20I%20want%20to%20know%20more%20about%20the%20Basic%20Package%20-%20Rs.%202200%20%2F%20Sq.ft."
                 target="_blank"
                 rel="noopener"
                 >Enquire Basic</a
@@ -381,19 +361,19 @@
               <h3>Essential Package</h3>
               <p class="package-price">Rs. 2500 / Sq.ft</p>
               <p>
-                A balanced package with better structural details, improved
-                materials and enhanced finish options.
+                A stronger mid-level specification with upgraded design support,
+                better walling, waterproofing, and cleaner finish detailing.
               </p>
               <ul class="package-highlight-list">
-                <li>Structural design included</li>
-                <li>Dalmia cement, Aishwaryam steel and M25 RCC</li>
-                <li>Dr.Fixit Bitufix foundation waterproofing</li>
-                <li>Improved tile, kitchen and bathroom allowances</li>
-                <li>Digital lock, Legrand switches and CCTV wiring</li>
+                <li>Floor plan, 3D elevation and structural design</li>
+                <li>JSW Cement with ARS steel</li>
+                <li>Dr.Fixit foundation waterproofing</li>
+                <li>Red bricks, through lintel and mesh plastering</li>
+                <li>Tile spacers, epoxy bathroom grouting and CCTV wiring</li>
               </ul>
               <a
                 class="package-card-cta magnetic"
-                href="https://wa.me/918825763632?text=Hello%20Magudam%20Builders%2C%20I%20want%20to%20know%20more%20about%20the%20Essential%20Package%20-%20Rs.%202700%20%2F%20Sq.ft."
+                href="https://wa.me/918825763632?text=Hello%20Magudam%20Builders%2C%20I%20want%20to%20know%20more%20about%20the%20Essential%20Package%20-%20Rs.%202500%20%2F%20Sq.ft."
                 target="_blank"
                 rel="noopener"
                 >Enquire Essential</a
@@ -405,23 +385,24 @@
               <h3>Luxury Package</h3>
               <p class="package-price">Rs. 2700 / Sq.ft</p>
               <p>
-                A premium package with detailed drawings, upgraded fittings,
-                higher finish values and luxury specifications.
+                A premium specification with full drawing support, deeper
+                structural scope, upgraded joinery, and advanced service
+                provisions.
               </p>
               <ul class="package-highlight-list">
                 <li>
                   Full drawing set including electrical, plumbing and carpentry
                 </li>
-                <li>UltraTech cement, JSW steel and M25 RCC</li>
-                <li>11 feet FFL to FFL ceiling height</li>
-                <li>Balharshah teak and luxury joinery values</li>
+                <li>UltraTech cement, JSW steel and 5' footing depth</li>
+                <li>Wire cut bricks, 11' FFL height and SS railings</li>
+                <li>Teak joinery with digital lock</li>
                 <li>
-                  EV, inverter, solar, CCTV and premium plumbing provisions
+                  EV, inverter, pressure motor, solar and CCTV provisions
                 </li>
               </ul>
               <a
                 class="package-card-cta magnetic"
-                href="https://wa.me/918825763632?text=Hello%20Magudam%20Builders%2C%20I%20want%20to%20know%20more%20about%20the%20Luxury%20Package%20-%20Rs.%203000%20%2F%20Sq.ft."
+                href="https://wa.me/918825763632?text=Hello%20Magudam%20Builders%2C%20I%20want%20to%20know%20more%20about%20the%20Luxury%20Package%20-%20Rs.%202700%20%2F%20Sq.ft."
                 target="_blank"
                 rel="noopener"
                 >Enquire Luxury</a
