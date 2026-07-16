@@ -1433,3 +1433,544 @@ body.packages-page .packages-hero {
   }
 }
 
+/* ================================
+   Mobile Polish
+================================ */
+
+body.packages-page .hero-title {
+  color: #690A0A;
+  font-size: clamp(3rem, 5.4vw, 4.35rem);
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+body.packages-page .packages-hero .hero-title,
+body.packages-page .packages-hero .hero-title span {
+  color: #690A0A;
+}
+
+.packages-hero__intro {
+  margin-bottom: 2rem;
+}
+
+.brand-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  align-items: center;
+}
+
+.package-cta-copy {
+  margin-bottom: 2rem;
+}
+
+body.packages-page .site-footer {
+  overflow: hidden;
+  padding-top: 0;
+  background: #430406;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+body.packages-page .footer-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.7fr 0.9fr 0.95fr 1.1fr;
+  gap: 34px;
+  padding: 64px 0 42px;
+}
+
+body.packages-page .footer-grid > div {
+  display: block;
+}
+
+body.packages-page .footer-brand img {
+  width: 70px;
+  height: 70px;
+  margin-bottom: 18px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+body.packages-page .footer-brand h2,
+body.packages-page .site-footer h3 {
+  color: #ffffff;
+  font-family: var(--font-display);
+  line-height: 1.25;
+}
+
+body.packages-page .footer-brand h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+body.packages-page .footer-brand p {
+  max-width: none;
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+body.packages-page .site-footer h3 {
+  margin: 0 0 13px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+body.packages-page .site-footer a {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin: 8px 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 14px;
+  transition: color 200ms ease;
+}
+
+body.packages-page .site-footer a:hover,
+body.packages-page .site-footer a:focus-visible {
+  color: #ffffff;
+}
+
+body.packages-page .site-footer address {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+body.packages-page .footer-bottom {
+  display: block;
+  margin-top: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 18px 24px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+body.packages-page .footer-bottom p {
+  margin: 0;
+  font-size: 13px;
+}
+
+body.packages-page .footer-bottom p + p {
+  margin-top: 8px;
+}
+
+@media (max-width: 1180px) {
+  body.packages-page .footer-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  body.packages-page .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  html,
+  body.packages-page {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body.packages-page *,
+  body.packages-page *::before,
+  body.packages-page *::after {
+    min-width: 0;
+  }
+
+  body.packages-page {
+    font-size: 15px;
+  }
+
+  body.packages-page .container,
+  body.packages-page .nav-shell {
+    width: min(100% - 24px, 620px);
+  }
+
+  body.packages-page .site-header--packages {
+    background: #FEFEFE;
+  }
+
+  body.packages-page .nav-shell {
+    min-height: 68px;
+  }
+
+  body.packages-page .brand {
+    gap: 9px;
+  }
+
+  body.packages-page .brand img {
+    height: 42px;
+  }
+
+  body.packages-page .brand span {
+    max-width: 132px;
+    font-size: 0.8rem;
+    line-height: 1.1;
+  }
+
+  body.packages-page .site-header--packages .menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  body.packages-page .packages-hero {
+    min-height: auto;
+    padding-top: clamp(44px, 12vw, 70px);
+    padding-bottom: 54px;
+  }
+
+  body.packages-page .packages-hero .page-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  body.packages-page .packages-hero .section-label {
+    margin-bottom: 14px;
+  }
+
+  body.packages-page .hero-title {
+    max-width: 100%;
+    margin-inline: auto;
+    font-size: clamp(1.54rem, 7.2vw, 2.04rem);
+    line-height: 1.14;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  body.packages-page .hero-title span {
+    display: block;
+  }
+
+  body.packages-page .packages-hero .body-copy {
+    width: 100%;
+    max-width: 34ch;
+  }
+
+  .packages-hero__intro {
+    margin-bottom: 0;
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  body.packages-page .hero-actions {
+    display: grid;
+    width: 100%;
+    max-width: 330px;
+    gap: 10px;
+  }
+
+  body.packages-page .hero-actions .btn {
+    width: 100%;
+    min-height: 50px;
+    padding-inline: 16px;
+    white-space: normal;
+  }
+
+  .package-overview,
+  .package-quick-summary,
+  .comparison-section,
+  .package-cta {
+    padding-block: 54px;
+  }
+
+  .package-overview .section-heading,
+  .comparison-heading {
+    margin-bottom: 24px;
+    text-align: left;
+  }
+
+  .package-overview .section-heading .section-title,
+  .comparison-heading .section-title,
+  .comparison-intro,
+  .section-intro {
+    margin-inline: 0;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .section-title,
+  .comparison-heading .section-title {
+    font-size: clamp(1.58rem, 7.4vw, 2.05rem);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+  }
+
+  .section-intro,
+  .comparison-intro {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .package-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .package-summary-card {
+    min-height: auto;
+    gap: 14px;
+    width: 100%;
+    padding: 22px 18px;
+    border-radius: 10px;
+    text-align: left;
+    overflow: hidden;
+  }
+
+  body.packages-page .package-badge {
+    position: static;
+    width: fit-content;
+    margin-bottom: 4px;
+    padding: 8px 10px;
+    font-size: 0.68rem;
+  }
+
+  .package-summary-card h3 {
+    max-width: 8.5ch;
+    font-size: clamp(1.58rem, 7.8vw, 1.96rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .package-summary-card .package-price {
+    font-size: 1rem;
+  }
+
+  .package-summary-card p {
+    max-width: 100%;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .package-highlight-list {
+    gap: 10px;
+  }
+
+  .package-highlight-list li {
+    padding-left: 22px;
+    font-size: 0.93rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .package-card-cta {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 6px;
+    border-radius: 6px;
+  }
+
+  .package-nav {
+    position: sticky;
+    top: 0;
+    z-index: 18;
+    background: rgba(254, 254, 254, 0.96);
+  }
+
+  .package-nav-scroll {
+    gap: 8px;
+    padding: 10px 0;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .package-nav-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .package-nav-scroll a {
+    min-height: 36px;
+    padding-inline: 12px;
+    border: 1px solid rgba(105, 10, 10, 0.16);
+    border-radius: 999px;
+    background: #FEFEFE;
+    font-size: 0.68rem;
+    scroll-snap-align: start;
+  }
+
+  .comparison-table-wrap {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .comparison-table,
+  .comparison-table tbody,
+  .comparison-table tbody tr,
+  .comparison-table tbody th,
+  .comparison-table tbody td {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .comparison-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .comparison-table tbody tr,
+  .comparison-table tbody tr:nth-child(even):not(.row-group) {
+    display: block;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .comparison-table tbody th {
+    display: block;
+    padding: 14px 15px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(105, 10, 10, 0.12);
+    font-size: 0.96rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .comparison-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(82px, 0.34fr) minmax(0, 1fr);
+    gap: 10px;
+    padding: 13px 15px;
+    border-left: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .comparison-table tbody td::before {
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+
+  .brand-pair {
+    align-items: flex-start;
+    justify-items: start;
+  }
+
+  .brand-pair::before {
+    align-self: center;
+  }
+
+  .brand-logo-chip {
+    width: 82px;
+    height: 42px;
+    max-width: 100%;
+  }
+
+  .mark {
+    min-width: 30px;
+    min-height: 24px;
+    padding-inline: 8px;
+    font-size: 0.7rem;
+  }
+
+  .paint-brand-card,
+  .paint-spec-block,
+  .paint-package-card,
+  .package-cta-inner {
+    border-radius: 10px;
+  }
+
+  .paint-brand-card {
+    gap: 14px;
+    padding: 20px 16px;
+  }
+
+  .paint-logo-wrap {
+    width: 132px;
+    height: 82px;
+  }
+
+  .paint-spec-head h3,
+  .paint-brand-card h3 {
+    font-size: clamp(1.35rem, 7vw, 1.9rem);
+  }
+
+  .paint-package-card {
+    min-height: auto;
+  }
+
+  .package-cta-inner {
+    padding: 24px 18px;
+    text-align: left;
+  }
+
+  .package-cta-inner .hero-actions {
+    margin-inline: 0;
+  }
+
+  body.packages-page .floating-whatsapp,
+  body.packages-page .back-to-top {
+    right: 12px;
+    width: 46px;
+    height: 46px;
+  }
+
+  body.packages-page .floating-whatsapp {
+    bottom: 12px;
+  }
+
+  body.packages-page .back-to-top {
+    bottom: 66px;
+  }
+
+  .footer-grid {
+    gap: 28px;
+  }
+
+  .footer-grid a,
+  .footer-grid span {
+    width: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  body.packages-page .container,
+  body.packages-page .nav-shell {
+    width: calc(100% - 20px);
+  }
+
+  body.packages-page .hero-title {
+    font-size: clamp(1.42rem, 7.8vw, 1.86rem);
+  }
+
+  .package-summary-card {
+    padding: 20px 16px;
+  }
+
+  .package-summary-card h3 {
+    font-size: clamp(1.42rem, 7.8vw, 1.78rem);
+  }
+
+  .comparison-table tbody td {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .comparison-table tbody td::before {
+    color: #690A0A;
+  }
+
+  .brand-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .brand-pair::before {
+    grid-column: 1 / -1;
+  }
+
+  .brand-spec.brand-only.has-logo {
+    width: auto;
+  }
+
+  .brand-logo-chip {
+    width: 100%;
+    max-width: 112px;
+    height: 42px;
+  }
+}
+

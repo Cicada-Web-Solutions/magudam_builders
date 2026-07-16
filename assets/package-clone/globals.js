@@ -237,6 +237,9 @@
     document.body.classList.add("loaded");
     const year = $("#year");
     if (year) year.textContent = new Date().getFullYear();
+    $$("[data-year]").forEach((yearNode) => {
+      yearNode.textContent = new Date().getFullYear();
+    });
 
     initCallbacks.forEach((callback) => callback());
     attachImageFallbacks();
