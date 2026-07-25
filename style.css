@@ -5402,8 +5402,7 @@ body.menu-open .site-header.hero-top .menu-toggle span {
 
 .engineer-name {
   color: var(--maroon);
-  font-weight: inherit;
-  text-transform: uppercase;
+  font-weight: bold;
 }
 
 .quick-actions {
@@ -5441,6 +5440,8 @@ body.menu-open .site-header.hero-top .menu-toggle span {
 
 .quick-card,
 .quick-card:nth-child(n) {
+  position: relative;
+  overflow: hidden;
   min-height: 148px;
   align-content: space-between;
   border: 1px solid rgba(105, 10, 10, 0.16);
@@ -5449,9 +5450,16 @@ body.menu-open .site-header.hero-top .menu-toggle span {
   box-shadow: 0 18px 46px rgba(67, 4, 6, 0.06);
   color: var(--maroon);
   padding: 24px;
+  transform-origin: center;
+  transition:
+    border-color 260ms ease,
+    background-color 260ms ease,
+    color 260ms ease,
+    box-shadow 260ms ease;
 }
 
-.quick-card:hover {
+.quick-card:hover,
+.quick-card:focus-visible {
   border-color: rgba(105, 10, 10, 0.58);
   background: var(--maroon);
   box-shadow: 0 20px 54px rgba(67, 4, 6, 0.14);
@@ -5462,9 +5470,14 @@ body.menu-open .site-header.hero-top .menu-toggle span {
 .quick-card:nth-child(5) .quick-card__icon {
   width: 30px;
   height: 30px;
-  border: 0;
-  background: transparent;
+  border: 1px solid rgba(105, 10, 10, 0.20);
+  border-radius: 999px;
+  background: rgba(105, 10, 10, 0.08);
   color: var(--maroon);
+  transition:
+    background-color 260ms ease,
+    border-color 260ms ease,
+    color 260ms ease;
 }
 
 .quick-card .quick-card__icon svg,
@@ -5487,12 +5500,31 @@ body.menu-open .site-header.hero-top .menu-toggle span {
 }
 
 .quick-card:hover strong,
-.quick-card:hover .quick-card__icon {
+.quick-card:focus-visible strong {
   color: #FEFEFE;
+}
+
+.quick-card:hover .quick-card__icon,
+.quick-card:focus-visible .quick-card__icon {
+  border-color: #FEFEFE;
+  background: #FEFEFE;
+  color: var(--maroon);
 }
 
 .quick-card small {
   display: none;
+}
+
+.hover-lift-fallback:hover,
+.hover-lift-fallback:focus-visible,
+.who-we-are__points .hover-lift-fallback:hover,
+.who-we-are__points .hover-lift-fallback:focus-within {
+  transform: translateY(-10px) scale(1.015);
+}
+
+.stat-hover-fallback:hover,
+.stat-hover-fallback:focus-within {
+  transform: translateY(-12px) scale(1.02);
 }
 
 .who-we-are {
@@ -5509,7 +5541,7 @@ body.menu-open .site-header.hero-top .menu-toggle span {
 
 .who-we-are__copy .section-title {
   max-width: 520px;
-  color: var(--gray-dark);
+  color: var(--maroon);
   font-size: clamp(38px, 4vw, 56px);
   line-height: 1.1;
   overflow-wrap: normal;
@@ -5543,6 +5575,19 @@ body.menu-open .site-header.hero-top .menu-toggle span {
   border-radius: 8px;
   background: var(--bg);
   padding: 18px 20px;
+  transform-origin: center;
+  transition:
+    border-color 260ms ease,
+    background-color 260ms ease,
+    box-shadow 260ms ease,
+    color 260ms ease;
+}
+
+.who-we-are__points article:hover,
+.who-we-are__points article:focus-within {
+  border-color: var(--maroon);
+  background: var(--maroon);
+  box-shadow: 0 18px 46px rgba(67, 4, 6, 0.16);
 }
 
 .who-we-are__points span {
@@ -5556,6 +5601,9 @@ body.menu-open .site-header.hero-top .menu-toggle span {
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 900;
+  transition:
+    background-color 260ms ease,
+    color 260ms ease;
 }
 
 .who-we-are__points h3 {
@@ -5563,6 +5611,18 @@ body.menu-open .site-header.hero-top .menu-toggle span {
   font-size: 16px;
   line-height: 1.35;
   overflow-wrap: anywhere;
+  transition: color 260ms ease;
+}
+
+.who-we-are__points article:hover span,
+.who-we-are__points article:focus-within span {
+  background: #FEFEFE;
+  color: var(--maroon);
+}
+
+.who-we-are__points article:hover h3,
+.who-we-are__points article:focus-within h3 {
+  color: #FEFEFE;
 }
 
 .who-we-are__stats {
@@ -5573,6 +5633,8 @@ body.menu-open .site-header.hero-top .menu-toggle span {
 }
 
 .who-we-are__stats article {
+  position: relative;
+  overflow: hidden;
   display: grid;
   min-height: 178px;
   place-items: center;
@@ -5582,6 +5644,40 @@ body.menu-open .site-header.hero-top .menu-toggle span {
   background: var(--bg);
   padding: 24px 24px;
   text-align: center;
+  transform-origin: center;
+  transition:
+    border-color 260ms ease,
+    background-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.who-we-are__stats article::before {
+  position: absolute;
+  inset: auto 18px 18px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(105, 10, 10, 0.16);
+  content: "";
+  transform: scaleX(0.34);
+  transform-origin: center;
+  transition:
+    background-color 260ms ease,
+    transform 260ms ease;
+}
+
+.who-we-are__stats article:hover,
+.who-we-are__stats article:focus-within {
+  border-color: var(--maroon);
+  background:
+    linear-gradient(180deg, rgba(254, 254, 254, 0.08), transparent 54%),
+    var(--maroon);
+  box-shadow: 0 22px 58px rgba(67, 4, 6, 0.18);
+}
+
+.who-we-are__stats article:hover::before,
+.who-we-are__stats article:focus-within::before {
+  background: #FEFEFE;
+  transform: scaleX(0.76);
 }
 
 .who-we-are__stats strong {
@@ -5592,6 +5688,7 @@ body.menu-open .site-header.hero-top .menu-toggle span {
   line-height: 1;
   overflow-wrap: normal;
   white-space: nowrap;
+  transition: color 260ms ease;
 }
 
 .who-we-are__stats article:nth-child(4) strong {
@@ -5606,6 +5703,14 @@ body.menu-open .site-header.hero-top .menu-toggle span {
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  transition: color 260ms ease;
+}
+
+.who-we-are__stats article:hover strong,
+.who-we-are__stats article:hover span,
+.who-we-are__stats article:focus-within strong,
+.who-we-are__stats article:focus-within span {
+  color: #FEFEFE;
 }
 
 @media (max-width: 1160px) {

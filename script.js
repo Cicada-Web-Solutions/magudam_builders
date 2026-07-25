@@ -89,6 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroAboutOverlap();
   initMagneticButtons();
   initInteractiveCards();
+  initHoverLiftCards();
   initCursorGraphReveal();
   initLightbox();
   initPackageComparison();
@@ -451,6 +452,100 @@ function initInteractiveCards() {
     card.addEventListener("pointerleave", () => {
       card.style.transform = "";
     });
+  });
+}
+
+function initHoverLiftCards() {
+  const cards = document.querySelectorAll(".quick-card, .who-we-are__points article");
+  const statCards = document.querySelectorAll(".who-we-are__stats article");
+  if (!cards.length) return;
+
+  if (state.reducedMotion || !window.gsap) {
+    cards.forEach((card) => card.classList.add("hover-lift-fallback"));
+    statCards.forEach((card) => card.classList.add("stat-hover-fallback"));
+    return;
+  }
+
+  cards.forEach((card) => {
+    const lift = () => {
+      gsap.to(card, {
+        y: -10,
+        scale: 1.015,
+        duration: 0.34,
+        ease: "power3.out",
+        overwrite: "auto"
+      });
+    };
+
+    const settle = () => {
+      gsap.to(card, {
+        y: 0,
+        scale: 1,
+        duration: 0.42,
+        ease: "elastic.out(1, 0.6)",
+        overwrite: "auto"
+      });
+    };
+
+    card.addEventListener("pointerenter", lift);
+    card.addEventListener("focusin", lift);
+    card.addEventListener("pointerleave", settle);
+    card.addEventListener("focusout", settle);
+  });
+
+  statCards.forEach((card) => {
+    const number = card.querySelector("strong");
+    const label = card.querySelector("span");
+
+    const lift = () => {
+      gsap.to(card, {
+        y: -12,
+        scale: 1.02,
+        rotateX: -2,
+        duration: 0.38,
+        ease: "power3.out",
+        overwrite: "auto"
+      });
+
+      gsap.to(number, {
+        y: -5,
+        scale: 1.055,
+        duration: 0.38,
+        ease: "back.out(1.8)",
+        overwrite: "auto"
+      });
+
+      gsap.to(label, {
+        y: 4,
+        duration: 0.32,
+        ease: "power2.out",
+        overwrite: "auto"
+      });
+    };
+
+    const settle = () => {
+      gsap.to(card, {
+        y: 0,
+        scale: 1,
+        rotateX: 0,
+        duration: 0.46,
+        ease: "elastic.out(1, 0.58)",
+        overwrite: "auto"
+      });
+
+      gsap.to([number, label], {
+        y: 0,
+        scale: 1,
+        duration: 0.34,
+        ease: "power3.out",
+        overwrite: "auto"
+      });
+    };
+
+    card.addEventListener("pointerenter", lift);
+    card.addEventListener("focusin", lift);
+    card.addEventListener("pointerleave", settle);
+    card.addEventListener("focusout", settle);
   });
 }
 
