@@ -5838,3 +5838,266 @@ body.menu-open .site-header.hero-top .menu-toggle span {
     margin-top: 48px;
   }
 }
+
+/* 26. Unified mobile navbar overlay */
+@media (max-width: 980px) {
+  :root {
+    --mobile-nav-height: 74px;
+  }
+
+  .site-header,
+  .site-header.hero-top,
+  .site-header.scrolled {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    min-height: var(--mobile-nav-height);
+    border-bottom: 1px solid rgba(254, 254, 254, 0.16);
+    background: var(--maroon);
+    transform: none !important;
+  }
+
+  .site-header .nav-shell,
+  .site-header.hero-top .nav-shell,
+  .site-header.scrolled .nav-shell {
+    width: 100%;
+    min-height: var(--mobile-nav-height);
+    margin: 0;
+    padding: 10px 16px;
+    background: var(--maroon) !important;
+  }
+
+  .site-header .brand,
+  .site-header.hero-top .brand,
+  .site-header.scrolled .brand {
+    z-index: 1003;
+    gap: 10px;
+  }
+
+  .site-header .brand img,
+  .site-header.hero-top .brand img,
+  .site-header.scrolled .brand img {
+    width: 46px;
+    height: 46px;
+    filter: brightness(0) invert(1);
+  }
+
+  .site-header .brand span,
+  .site-header.hero-top .brand span,
+  .site-header.scrolled .brand span {
+    max-width: none;
+    color: #FEFEFE;
+    font-size: 12px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .site-header .menu-toggle,
+  .site-header.hero-top .menu-toggle,
+  .site-header.scrolled .menu-toggle {
+    position: relative;
+    inset: auto;
+    z-index: 1003;
+    display: inline-flex;
+    width: 46px;
+    height: 46px;
+    margin-left: auto;
+    border: 1px solid rgba(254, 254, 254, 0.28);
+    border-radius: 8px;
+    background: rgba(254, 254, 254, 0.08);
+  }
+
+  .site-header .menu-toggle:focus-visible,
+  .site-header.hero-top .menu-toggle:focus-visible,
+  .site-header.scrolled .menu-toggle:focus-visible {
+    outline: 2px solid #FEFEFE;
+    outline-offset: 3px;
+  }
+
+  .site-header .menu-toggle span,
+  .site-header.hero-top .menu-toggle span,
+  .site-header.scrolled .menu-toggle span {
+    background: #FEFEFE;
+  }
+
+  .site-header .nav-panel,
+  .site-header.hero-top .nav-panel,
+  .site-header.scrolled .nav-panel {
+    position: fixed;
+    top: var(--mobile-nav-height);
+    right: 0;
+    bottom: auto;
+    left: 0;
+    z-index: 1001;
+    display: grid;
+    align-content: center;
+    justify-content: center;
+    justify-items: center;
+    gap: 26px;
+    width: 100%;
+    height: calc(100svh - var(--mobile-nav-height));
+    min-height: calc(100svh - var(--mobile-nav-height));
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background:
+      linear-gradient(180deg, rgba(254, 254, 254, 0.08), transparent 36%),
+      var(--maroon);
+    box-shadow: none;
+    padding: clamp(28px, 8svh, 72px) 22px 32px;
+    color: #FEFEFE;
+    opacity: 0;
+    overflow-y: auto;
+    pointer-events: none;
+    transform: translateY(-10px);
+    visibility: hidden;
+    transition:
+      opacity 240ms ease,
+      transform 240ms ease,
+      visibility 240ms ease;
+    backdrop-filter: none;
+  }
+
+  body.menu-open .site-header .nav-panel,
+  body.menu-open .site-header.hero-top .nav-panel,
+  body.menu-open .site-header.scrolled .nav-panel {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .site-header .nav-links,
+  .site-header.hero-top .nav-links,
+  .site-header.scrolled .nav-links {
+    display: grid;
+    width: min(86vw, 360px);
+    gap: 12px;
+    justify-content: stretch;
+    justify-items: stretch;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header .nav-links li,
+  .site-header.hero-top .nav-links li,
+  .site-header.scrolled .nav-links li {
+    display: block;
+    width: 100%;
+  }
+
+  .site-header .nav-link,
+  .site-header.hero-top .nav-link,
+  .site-header.scrolled .nav-link,
+  .site-header.hero-top .nav-panel .nav-link {
+    display: flex;
+    justify-content: center;
+    min-height: 50px;
+    border: 1px solid rgba(254, 254, 254, 0.18);
+    border-radius: 8px;
+    background: rgba(254, 254, 254, 0.07);
+    color: rgba(254, 254, 254, 0.86) !important;
+    font-family: var(--font-display);
+    font-size: clamp(14px, 4vw, 17px);
+    line-height: 1.2;
+    padding: 15px 18px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .site-header .nav-link::after,
+  .site-header.hero-top .nav-link::after,
+  .site-header.scrolled .nav-link::after,
+  .site-header.hero-top .nav-panel .nav-link::after {
+    display: none;
+  }
+
+  .site-header .nav-link:hover,
+  .site-header .nav-link.active,
+  .site-header .nav-link:focus-visible,
+  .site-header.hero-top .nav-link:hover,
+  .site-header.hero-top .nav-link.active,
+  .site-header.hero-top .nav-link:focus-visible,
+  .site-header.scrolled .nav-link:hover,
+  .site-header.scrolled .nav-link.active,
+  .site-header.scrolled .nav-link:focus-visible,
+  .site-header.hero-top .nav-panel .nav-link:hover,
+  .site-header.hero-top .nav-panel .nav-link.active {
+    border-color: #FEFEFE;
+    background: #FEFEFE;
+    color: var(--maroon) !important;
+  }
+
+  .site-header .nav-actions,
+  .site-header.hero-top .nav-actions,
+  .site-header.scrolled .nav-actions {
+    width: min(86vw, 360px);
+    justify-content: stretch;
+  }
+
+  .site-header .nav-actions .btn,
+  .site-header.hero-top .nav-actions .btn,
+  .site-header.scrolled .nav-actions .btn,
+  .site-header.hero-top .nav-panel .btn--solid {
+    --btn-bg: #FEFEFE;
+    --btn-color: var(--maroon);
+    --btn-border: #FEFEFE;
+    --btn-hover-bg: transparent;
+    --btn-hover-color: #FEFEFE;
+    --btn-hover-border: #FEFEFE;
+    width: 100%;
+    min-height: 52px;
+    border-radius: 8px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --mobile-nav-height: 68px;
+  }
+
+  .site-header .nav-shell,
+  .site-header.hero-top .nav-shell,
+  .site-header.scrolled .nav-shell {
+    min-height: var(--mobile-nav-height);
+    padding: 9px 12px;
+  }
+
+  .site-header .brand img,
+  .site-header.hero-top .brand img,
+  .site-header.scrolled .brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .site-header .brand span,
+  .site-header.hero-top .brand span,
+  .site-header.scrolled .brand span {
+    max-width: none;
+    font-size: 11px;
+  }
+
+  .site-header .menu-toggle,
+  .site-header.hero-top .menu-toggle,
+  .site-header.scrolled .menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .services,
+  .who-we-are__grid {
+    overflow: hidden;
+  }
+
+  .who-we-are__grid {
+    column-gap: 0;
+    gap: 34px;
+  }
+
+  .line-art--services {
+    display: none;
+  }
+}
